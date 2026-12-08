@@ -18,7 +18,7 @@ const passwordIsStrong = (password) => {
 // REGISTER
 router.post('/register', async (req, res, next) => {
   try {
-    const { name, email, password, phone } = req.body;
+    const { name, email, password, phone } = req.body || {};
 
     if (!name || !email || !password) {
       return res.status(400).json({
@@ -73,7 +73,7 @@ router.post('/register', async (req, res, next) => {
 // LOGIN
 router.post('/login', async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
 
     if (!email || !password) {
       return res.status(400).json({

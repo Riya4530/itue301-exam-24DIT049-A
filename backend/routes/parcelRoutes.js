@@ -91,6 +91,29 @@ router.post(
   }
 );
 
+// GET ALL PARCELS - AGENT
+router.get(
+  '/',
+  authGuard,
+  authorize('agent'),
+  async (req, res, next) => {
+    try {
+      const parcels = await Parcel.find()
+        .populate('originHubId', 'name city')
+        .populate('customerId', 'name email')
+        .sort({ createdAt: -1 });
+
+      res.json({
+        success: true,
+        count: parcels.length,
+        parcels
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
 // GET MY PARCELS - CUSTOMER
 router.get(
   '/my',

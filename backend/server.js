@@ -18,11 +18,15 @@ const hubRoutes = require('./routes/hubRoutes');
 const parcelRoutes = require('./routes/parcelRoutes');
 
 const app = express();
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true }));
 
 // Global middleware: CORS -> requestLogger -> express.json()
 app.use(cors());
 app.use(requestLogger);
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // Health check endpoint returning server and database status
 app.get('/health', (req, res) => {
