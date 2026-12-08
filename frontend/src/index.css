@@ -955,3 +955,58 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Password Strength, Loading State & Status Filter Dropdown */
+.password-strength {
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.strength-weak {
+  color: #dc2626;
+}
+
+.strength-medium {
+  color: #d97706;
+}
+
+.strength-strong {
+  color: #15803d;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  color: var(--steel);
+  font-weight: 600;
+}
+
+.parcels-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.filter-select-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-select-group label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.filter-select {
+  padding: 0.58rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 0.9rem;
+  background: var(--surface);
+  color: var(--navy);
+  cursor: pointer;
+}

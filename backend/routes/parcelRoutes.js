@@ -7,6 +7,7 @@ const Customer = require('../models/Customer');
 const authGuard = require('../middleware/authGuard');
 const authorize = require('../middleware/authorize');
 const validateParcel = require('../middleware/validateParcel');
+const parcelEvents = require('../events/parcelEvents');
 
 const router = express.Router();
 
@@ -73,7 +74,11 @@ router.post(
         charge
       });
 
-      // Background notification will be added in Task 5.
+      parcelEvents.emit('parcel-booked', {
+        trackingId: parcel.trackingId,
+        destinationCity: parcel.destinationCity,
+        email: customer.email,
+      });
 
       res.status(201).json({
         success: true,
@@ -160,7 +165,28 @@ router.patch(
     }
   }
 );
+// GET ALL PARCELS - AGENT
+router.get(
+  '/',
+  authGuard,
+  authorize('agent'),
+  async (req, res, next) => {
+    try {
+      const parcels = await Parcel.find()
+        .populate('customerId', 'name email')
+        .populate('originHubId', 'name city')
+        .sort({ createdAt: -1 });
 
+      res.json({
+        success: true,
+        count: parcels.length,
+        parcels
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
 // UPDATE PARCEL STATUS - AGENT
 router.patch(
   '/:id/status',
